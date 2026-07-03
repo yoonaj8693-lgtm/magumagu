@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>마구마구 — 내 구독, 마구마구 한눈에</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --bg-page:#0B0D13;
+  --bg-deep:#0D0F16;
+  --surface:#171A23;
+  --surface-2:#1F2330;
+  --surface-3:#262B3A;
+  --border:#2A2F3D;
+  --text-1:#F5F6FA;
+  --text-2:#9298AC;
+  --text-3:#5C6278;
+  --brand:#8B5CF6;
+  --brand-2:#B794FF;
+  --brand-soft:rgba(139,92,246,0.14);
+  --coral:#FF6F61;
+  --netflix:#E4405F;
+  --wavve:#2F6FE4;
+  --tving:#FF7A3D;
+  --youtube:#FF3B3B;
+  --disney:#6C63FF;
+  --coupang:#00C2A8;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:
+    radial-gradient(circle at 15% -10%, rgba(139,92,246,0.22), transparent 45%),
+    radial-gradient(circle at 90% 8%, rgba(255,111,97,0.10), transparent 40%),
+    var(--bg-page);
+  font-family:'Noto Sans KR', sans-serif;
+  color:var(--text-1);
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{ max-width:640px; margin:0 auto; padding:0 22px; }
+img,svg{ display:block; }
+a{ color:inherit; }
+
+/* ---------- NAV ---------- */
+nav{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:22px 22px; max-width:640px; margin:0 auto;
+}
+.brand-nav{ display:flex; align-items:center; gap:9px; }
+.brand-nav .mark{
+  width:30px; height:30px; border-radius:9px;
+  background:conic-gradient(from 200deg, var(--netflix), var(--wavve), var(--disney), var(--coupang), var(--netflix));
+}
+.brand-nav b{ font-family:'Black Han Sans'; font-size:16px; letter-spacing:0.01em; }
+nav .navcta{
+  font-size:12.5px; font-weight:700; padding:9px 16px; border-radius:999px;
+  background:var(--surface); border:1px solid var(--border); color:var(--text-2);
+  text-decoration:none;
+}
+
+/* ---------- HERO / PROBLEM ---------- */
+.hero{ padding:36px 0 8px; text-align:center; }
+.eyebrow{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:12px; font-weight:700; color:var(--brand-2);
+  background:var(--brand-soft); border:1px solid rgba(139,92,246,0.35);
+  padding:6px 14px; border-radius:999px; margin-bottom:22px;
+}
+.hero h1{
+  font-size:29px; line-height:1.42; font-weight:800; letter-spacing:-0.01em;
+  margin-bottom:16px;
+}
+.hero h1 em{ font-style:normal; color:var(--brand-2); }
+.hero p.lead{
+  font-size:15px; color:var(--text-2); line-height:1.65; max-width:460px; margin:0 auto;
+}
+
+/* scattered chaos illustration */
+.chaos{ position:relative; height:150px; margin:34px 0 6px; }
+.chip{
+  position:absolute; padding:9px 14px; border-radius:12px; font-size:12.5px; font-weight:700;
+  border:1px solid var(--border); background:var(--surface); color:var(--text-1);
+  display:flex; align-items:center; gap:7px; box-shadow:0 10px 24px rgba(0,0,0,0.35);
+  white-space:nowrap;
+}
+.chip .dot{ width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.chip.c1{ top:0; left:2%; transform:rotate(-6deg); }
+.chip.c2{ top:6px; right:0; transform:rotate(5deg); }
+.chip.c3{ top:56px; left:20%; transform:rotate(3deg); }
+.chip.c4{ top:64px; right:16%; transform:rotate(-4deg); }
+.chip.c5{ top:112px; left:2%; transform:rotate(4deg); }
+.chip.c6{ top:118px; right:4%; transform:rotate(-3deg); }
+.chip.blurish{ opacity:0.55; }
+
+/* stat row */
+.stats{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+  margin:34px 0 6px;
+}
+.stat{
+  background:var(--surface); border:1px solid var(--border); border-radius:16px;
+  padding:16px 10px; text-align:center;
+}
+.stat b{ display:block; font-size:19px; font-weight:800; color:var(--brand-2); margin-bottom:4px; }
+.stat span{ font-size:11px; color:var(--text-3); line-height:1.4; display:block; }
+
+/* empathy checklist */
+.empathy{
+  margin:44px 0; background:var(--surface); border:1px solid var(--border);
+  border-radius:22px; padding:26px 22px;
+}
+.empathy h3{ font-size:16px; font-weight:700; margin-bottom:16px; }
+.empathy ul{ list-style:none; display:flex; flex-direction:column; gap:13px; }
+.empathy li{ display:flex; gap:10px; font-size:13.5px; color:var(--text-2); line-height:1.55; }
+.empathy li .ck{
+  flex-shrink:0; width:20px; height:20px; border-radius:6px; margin-top:1px;
+  background:rgba(255,111,97,0.16); color:var(--coral); font-size:12px; font-weight:800;
+  display:flex; align-items:center; justify-content:center;
+}
+
+/* transition */
+.transition{ text-align:center; padding:40px 0 6px; }
+.transition .arrow{ font-size:22px; color:var(--brand-2); margin-bottom:12px; }
+.transition h2{ font-family:'Black Han Sans'; font-size:24px; letter-spacing:0.01em; }
+.transition p{ color:var(--text-2); font-size:13.5px; margin-top:8px; }
+
+/* ---------- SOLUTION ---------- */
+.solution{ padding:30px 0 10px; }
+.feature{
+  display:flex; gap:16px; align-items:flex-start;
+  background:linear-gradient(155deg,var(--surface-2),var(--surface));
+  border:1px solid var(--border); border-radius:22px; padding:20px; margin-bottom:14px;
+}
+.feature .ficon{
+  width:52px; height:52px; border-radius:16px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center; font-size:22px;
+}
+.feature .ficon.f1{ background:conic-gradient(var(--netflix) 0% 40%, var(--wavve) 40% 65%, var(--disney) 65% 88%, var(--coupang) 88% 100%); }
+.feature .ficon.f2{ background:linear-gradient(135deg,var(--brand),#6D3FE0); }
+.feature .ficon.f3{ background:linear-gradient(135deg,var(--coral),#FF9776); }
+.feature .ftxt b{ display:block; font-size:15px; margin-bottom:5px; }
+.feature .ftxt p{ font-size:12.8px; color:var(--text-2); line-height:1.6; }
+.feature .otts{ display:flex; gap:5px; margin-top:10px; flex-wrap:wrap; }
+.mini-mono{ width:22px; height:22px; border-radius:7px; font-size:10px; font-family:'Black Han Sans'; color:#fff; display:flex; align-items:center; justify-content:center; }
+
+/* mini preview mock */
+.preview{
+  margin:30px 0; background:var(--surface); border:1px solid var(--border);
+  border-radius:24px; padding:20px; display:flex; align-items:center; gap:16px;
+}
+.ring-mini{
+  width:64px; height:64px; border-radius:50%; flex-shrink:0; position:relative;
+  background:conic-gradient(var(--netflix) 0% 40%, var(--wavve) 40% 65%, var(--disney) 65% 88%, var(--coupang) 88% 100%);
+}
+.ring-mini::before{ content:''; position:absolute; inset:12px; border-radius:50%; background:var(--surface); }
+.preview .ptxt small{ display:block; color:var(--text-3); font-size:11px; margin-bottom:4px; }
+.preview .ptxt b{ font-size:21px; font-weight:800; }
+.preview .ptxt b span{ font-size:12px; color:var(--text-2); font-weight:500; margin-left:4px; }
+
+/* ---------- CTA / FAKE DOOR ---------- */
+.cta-section{
+  margin:46px 0 20px; text-align:center;
+  background:linear-gradient(160deg, rgba(139,92,246,0.16), rgba(255,111,97,0.08));
+  border:1px solid rgba(139,92,246,0.3); border-radius:26px; padding:36px 24px;
+}
+.cta-section h3{ font-family:'Black Han Sans'; font-size:22px; margin-bottom:10px; }
+.cta-section p{ font-size:13px; color:var(--text-2); margin-bottom:22px; line-height:1.6; }
+
+.signup-form{ display:flex; flex-direction:column; gap:10px; max-width:360px; margin:0 auto; }
+.signup-form .box{
+  display:flex; align-items:center; background:var(--surface); border:1px solid var(--border);
+  border-radius:14px; padding:14px 16px;
+}
+.signup-form input{
+  flex:1; background:transparent; border:none; outline:none; color:var(--text-1);
+  font-size:14px; font-family:'Noto Sans KR';
+}
+.signup-form input::placeholder{ color:var(--text-3); }
+.signup-form .box:focus-within{ border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-soft); }
+.signup-form button{
+  padding:15px; border:none; border-radius:14px; cursor:pointer;
+  background:linear-gradient(135deg,var(--brand),#6D3FE0); color:#fff;
+  font-weight:800; font-size:14.5px; font-family:'Noto Sans KR';
+  box-shadow:0 12px 26px rgba(139,92,246,0.4);
+}
+.form-note{ font-size:10.5px; color:var(--text-3); margin-top:12px; }
+
+.success-box{ display:none; }
+.success-box.show{ display:block; }
+.success-box .emoji{ font-size:34px; margin-bottom:10px; }
+.success-box b{ display:block; font-size:16px; margin-bottom:4px; }
+.success-box p{ color:var(--text-2); font-size:12.8px; }
+
+footer{
+  text-align:center; padding:30px 0 50px; color:var(--text-3); font-size:11.5px; line-height:1.8;
+}
+
+.n-netflix{ background:var(--netflix); } .n-wavve{ background:var(--wavve); }
+.n-tving{ background:var(--tving); } .n-youtube{ background:var(--youtube); }
+.n-disney{ background:var(--disney); } .n-coupang{ background:var(--coupang); }
+
+@media (max-width:400px){
+  .hero h1{ font-size:25px; }
+  .chip{ font-size:11px; padding:7px 11px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand-nav"><div class="mark"></div><b>마구마구</b></div>
+  <a href="#signup" class="navcta">사전 신청</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- ============ HERO / 문제 : 공감 유도 ============ -->
+  <section class="hero">
+    <span class="eyebrow">⏳ 마구마구, 곧 만나요</span>
+    <h1>이번 달 카드값, 그 중에 <em>구독료</em>가<br>얼마였는지 바로 말할 수 있나요?</h1>
+    <p class="lead">넷플릭스, 웨이브, 티빙, 유튜브... 하나씩은 별거 아닌데, 다 더하면 매달 얼마가 빠져나가는지 아무도 몰라요. 구독은 늘어나는데, 파악은 점점 더 어려워지죠.</p>
+  </section>
+
+  <div class="chaos">
+    <div class="chip c1"><span class="dot" style="background:var(--netflix)"></span>넷플릭스 17,000원</div>
+    <div class="chip c2 blurish"><span class="dot" style="background:var(--disney)"></span>디즈니+ 9,900원</div>
+    <div class="chip c3 blurish"><span class="dot" style="background:var(--wavve)"></span>웨이브 10,900원</div>
+    <div class="chip c4"><span class="dot" style="background:var(--tving)"></span>이거 언제 가입했지?</div>
+    <div class="chip c5 blurish"><span class="dot" style="background:var(--coupang)"></span>쿠팡플레이 4,990원</div>
+    <div class="chip c6"><span class="dot" style="background:var(--youtube)"></span>이번달 얼마 나갔지...</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>7개+</b><span>2026년 기준<br>성인 평균 구독 개수</span></div>
+    <div class="stat"><b>D-?</b><span>결제일도 해지일도<br>기억 못 하는 서비스들</span></div>
+    <div class="stat"><b>0곳</b><span>흩어진 구독을<br>한눈에 보여주는 곳</span></div>
+  </div>
+
+  <div class="empathy">
+    <h3>혹시, 이런 적 있으세요?</h3>
+    <ul>
+      <li><span class="ck">✓</span>결제 문자를 받고 나서야 "아, 이거 아직도 구독 중이었지" 놀란 적</li>
+      <li><span class="ck">✓</span>3개월째 안 켠 OTT인데 자동으로 계속 결제되고 있던 적</li>
+      <li><span class="ck">✓</span>구독료를 다 합치면 한 달에 얼마인지, 물어보면 바로 대답 못 하는 것</li>
+      <li><span class="ck">✓</span>해지하려고 했는데 타이밍을 놓쳐서 한 달 더 결제된 경험</li>
+    </ul>
+  </div>
+
+  <!-- ============ 전환 ============ -->
+  <div class="transition">
+    <div class="arrow">↓</div>
+    <h2>마구마구가 정리해드릴게요</h2>
+    <p>흩어진 구독을 한곳에, 마이(My) 구독을 마구마구 한눈에</p>
+  </div>
+
+  <!-- ============ 솔루션 : 핵심 기능 제시 ============ -->
+  <section class="solution">
+
+    <div class="feature">
+      <div class="ficon f1">💳</div>
+      <div class="ftxt">
+        <b>이번 달 구독요금, 한눈에</b>
+        <p>내가 이번 달에 구독으로 얼마를 쓰고 있는지 그래프 한 장으로 바로 확인해요.</p>
+      </div>
+    </div>
+
+    <div class="preview">
+      <div class="ring-mini"></div>
+      <div class="ptxt"><small>이번 달 구독 요금</small><b>42,790<span>원 · 4개 서비스</span></b></div>
+    </div>
+
+    <div class="feature">
+      <div class="ficon f2">＋</div>
+      <div class="ftxt">
+        <b>자주 쓰는 OTT, 아이콘 탭 한 번</b>
+        <p>넷플릭스, 웨이브, 티빙, 유튜브, 디즈니플러스, 쿠팡플레이는 아이콘만 눌러 바로 등록해요.</p>
+        <div class="otts">
+          <div class="mini-mono n-netflix">N</div>
+          <div class="mini-mono n-wavve">W</div>
+          <div class="mini-mono n-tving">T</div>
+          <div class="mini-mono n-youtube">Y</div>
+          <div class="mini-mono n-disney">D</div>
+          <div class="mini-mono n-coupang">C</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="ficon f3">🔔</div>
+      <div class="ftxt">
+        <b>해지 타이밍, 놓치지 않게</b>
+        <p>구독 리스트에서 언제든 해지 알림을 걸어두면, 결제 며칠 전 미리 알려드려요.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ CTA / Fake door ============ -->
+  <section class="cta-section" id="signup">
+
+    <div id="form-view">
+      <h3>가장 먼저 만나보고 싶다면?</h3>
+      <p>출시 알림을 가장 먼저 받아보세요.<br>초기 가입자에게는 작은 선물도 준비 중이에요 🎁</p>
+      <form class="signup-form" onsubmit="handleSignup(event)">
+        <div class="box"><input type="email" required placeholder="이메일 주소를 입력해주세요"></div>
+        <button type="submit">출시 알림 받기</button>
+      </form>
+      <p class="form-note">마구마구는 팀2가 SW 제품 기획 연수에서 준비 중인 서비스예요. 남겨주신 이메일은 수요 검증 목적으로만 사용돼요.</p>
+    </div>
+
+    <div class="success-box" id="success-view">
+      <div class="emoji">🎉</div>
+      <b>신청 완료!</b>
+      <p>마구마구가 준비되면 가장 먼저 알려드릴게요.<br>관심 가져주셔서 감사해요.</p>
+    </div>
+
+  </section>
+
+  <footer>
+    팀2 마구마구 · SW 제품 기획 연수<br>
+    이 페이지는 수요 검증을 위한 사전 신청 페이지입니다.
+  </footer>
+
+</div>
+
+<script>
+function handleSignup(e){
+  e.preventDefault();
+  document.getElementById('form-view').style.display = 'none';
+  document.getElementById('success-view').classList.add('show');
+}
+</script>
+</body>
+</html>
